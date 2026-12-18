@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "savant-log-forensics",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "LIMITS",
+      "id": "0fad84e7615c41caa3b9007d067dfb67"
+    }
+  ],
+  "vars": {
+    "SUBQ_MODEL": "subq-savant-1.4",
+    "SUBQ_BASE_URL": "https://api.subq.ai/v1",
+    "SUBQ_REASONING_EFFORT": "low",
+    "SUBQ_MAX_OUTPUT_TOKENS": "16000",
+    "SUBQ_TIMEOUT_MS": "900000",
+    "CONTEXT_LIMIT_TOKENS": "4000000",
+    "MAX_ANALYSIS_TOKENS": "3600000",
+    "MAX_UPLOAD_BYTES": "25165824",
+    "DAILY_TOKEN_BUDGET": "8000000",
+    "PER_IP_DAILY_LIMIT": "3",
+    "GLOBAL_DAILY_LIMIT": "20",
+    "TURNSTILE_SITE_KEY": "1x00000000000000000000AA"
+  }
+}

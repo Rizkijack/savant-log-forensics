@@ -5,6 +5,8 @@ Intelligence category. It reconstructs a multi-stage server intrusion from
 three real-world logs (~3.2M tokens) in **one** Savant request, then scores the
 answer stage by stage against a ground truth that the model never sees.
 
+Live app: https://savant-log-forensics.0xjustshrimp.workers.dev (Cloudflare Workers, free plan).
+
 ## The problem
 
 Forensic reconstruction is a needle-in-a-haystack task where the signal is
@@ -166,6 +168,29 @@ deployment:
    persistent.
 
 No build step, no dependencies, one process.
+
+### Cloudflare Workers (the live deployment)
+
+The public deployment runs as a Worker with static assets and a KV namespace
+for the limit state:
+
+- `wrangler.jsonc`: entry `worker/index.mjs`, assets from `public/`, KV binding
+  `LIMITS` (create it once with `npx wrangler kv namespace create LIMITS`).
+- Secrets, never in the config file:
+  `printf '%s' "$SUBQ_API_KEY" | npx wrangler secret put SUBQ_API_KEY`, and the
+  same for `TURNSTILE_SECRET_KEY`.
+- `npx wrangler deploy` -> https://savant-log-forensics.0xjustshrimp.workers.dev
+- The demo answer is bundled from `data/demo-answer.json`; the ground truth is
+  bundled as a private module (`worker/ground-truth.json`) and is never served
+  as an asset.
+- Turnstile is wired with Cloudflare's official test keys (always pass) until
+  the owner registers a real widget; the server-side verification path is
+  active either way.
+
+Known platform limits on the free plan: 10 ms CPU per request and the
+Cloudflare 100-second response window for the origin. Small uploads are far
+below both; a multi-million-token upload analysed live could hit them, which is
+why the demo itself is a recorded answer.
 
 ## Files
 

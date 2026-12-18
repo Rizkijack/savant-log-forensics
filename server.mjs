@@ -8,7 +8,7 @@ import { createLimiter } from './lib/limits.mjs';
 import { createTurnstile } from './lib/turnstile.mjs';
 import { chatCompletion } from './lib/subq.mjs';
 import { buildMessages, FORENSIC_QUESTION, SUPPORTING_QUESTIONS } from './lib/prompt.mjs';
-import { loadGroundTruth, scoreAnswer } from './lib/score.mjs';
+import { scoreAnswer } from './lib/score.mjs';
 import { parseMultipart } from './lib/multipart.mjs';
 
 const config = loadConfig();
@@ -153,7 +153,7 @@ async function analyzeText({ text, label }) {
   await limiter.recordTokens(totalTokens);
 
   // Ground truth is read only here, after the answer exists.
-  const score = scoreAnswer(content, loadGroundTruth(config.groundTruthPath));
+  const score = scoreAnswer(content, fs.readFileSync(config.groundTruthPath, 'utf8'));
 
   return {
     label,
