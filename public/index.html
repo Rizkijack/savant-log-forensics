@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Log Forensics - Contextmaxxing Document Intelligence</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark">LF</span>
+        <div>
+          <h1>Log Forensics</h1>
+          <p class="sub">Three-server intrusion reconstruction with SubQ Savant long context</p>
+        </div>
+      </div>
+      <div class="status" id="status">loading...</div>
+    </header>
+
+    <main>
+      <section class="panel" id="corpus-panel">
+        <h2>Corpus</h2>
+        <dl class="stats" id="stats"></dl>
+        <p class="note" id="corpus-note"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Forensic question</h2>
+        <blockquote id="question" class="question"></blockquote>
+        <details id="supporting-wrap" hidden>
+          <summary>Supporting questions</summary>
+          <ol id="supporting"></ol>
+        </details>
+      </section>
+
+      <section class="panel">
+        <h2>Run analysis</h2>
+        <div class="controls">
+          <button id="analyze-demo" class="primary" disabled>Show recorded demo analysis</button>
+          <span class="hint" id="analyze-hint">A real Savant answer over the full corpus, recorded once. This click makes no API call.</span>
+        </div>
+        <div id="turnstile" class="turnstile-slot"></div>
+        <div class="upload">
+          <label for="logfile">Or upload your own log file</label>
+          <input id="logfile" type="file" accept=".log,.txt,text/plain" />
+          <button id="analyze-upload" disabled>Analyze upload</button>
+          <p class="hint">Uploads are live Savant calls. Mechanical repeats are AGG-compacted only if the file would not fit the 4M-token context. Analysed in memory, never stored.</p>
+        </div>
+        <div id="error" class="error" hidden></div>
+        <div id="progress" class="progress" hidden>
+          <span class="spinner"></span>
+          <span>Savant is reading the corpus. This can take a few minutes.</span>
+        </div>
+      </section>
+
+      <section class="panel" id="answer-panel" hidden>
+        <h2>Model answer</h2>
+        <p class="meta" id="answer-meta"></p>
+        <pre id="answer" class="answer"></pre>
+      </section>
+
+      <section class="panel" id="score-panel" hidden>
+        <h2>Score against ground truth</h2>
+        <p class="meta" id="score-meta"></p>
+        <table class="score">
+          <thead><tr><th>#</th><th>Stage</th><th>Found</th><th>Quote</th><th>Ground-truth evidence</th></tr></thead>
+          <tbody id="score-body"></tbody>
+        </table>
+        <p class="note">Ground truth is read only after the answer above was received, and never enters the prompt.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Data: Loghub (ISSRE 2023). The three logs come from different systems and periods; the attack thread is synthetic and planted. AGG compaction is documented in the README.</p>
+    </footer>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

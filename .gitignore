@@ -1,0 +1,10 @@
+node_modules/
+var/
+.env
+.env.*
+!.env.example
+*.pid
+# raw Loghub archives/logs - only the compacted corpus is committed
+data/raw/
+raw/
+*.tar.gz

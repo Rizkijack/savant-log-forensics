@@ -1,0 +1,14 @@
+{
+  "name": "docintel-log-forensics",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Public log-forensics app for the Contextmaxxing Competition (Document Intelligence): whole-corpus analysis with SubQ Savant long context.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}
